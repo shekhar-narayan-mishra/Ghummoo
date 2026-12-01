@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 30
     environment: studio-eval
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -43,7 +43,7 @@ jobs:
       # the run uses the synthetic sample in server/eval/studio/cases.
       - name: Check out the private corpus
         if: vars.STUDIO_EVAL_CORPUS_REPO != ''
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ vars.STUDIO_EVAL_CORPUS_REPO }}
           token: ${{ secrets.STUDIO_EVAL_CORPUS_TOKEN }}
